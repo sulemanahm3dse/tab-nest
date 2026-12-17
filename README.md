@@ -57,7 +57,6 @@ tab-mangement/
 │   └── options.js             # Form controls, export/import file handlers
 ├── icons/                     # Extension icons (SVG + PNG 16, 32, 48, 96, 128)
 ├── README.md                  # Documentation and user guide
-└── tabnest-extension.zip      # Ready-to-load packaged extension
 ```
 
 ---
@@ -71,10 +70,6 @@ tab-mangement/
 3. Click **Load unpacked**.
 4. Select this project folder (`tab-mangement`).
 5. TabNest is now active! You will see the TabNest icon in your Chrome toolbar and side panel.
-
-### Method 2: Load Packaged Zip File
-
-You can also directly select `tabnest-extension.zip` in the **"Load Temporary Add-on..."** file dialog.
 
 ---
 
