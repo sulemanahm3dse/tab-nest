@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabNest Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../common/common.css">
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <div class="sidebar-wrapper">
+    <!-- Top Navigation Header -->
+    <header class="sidebar-header">
+      <div class="header-brand">
+        <img src="../icons/icon.svg" alt="TabNest" width="22" height="22" style="border-radius:6px; box-shadow: 0 1px 3px rgba(0,0,0,0.2);">
+        <span class="brand-name">TabNest</span>
+      </div>
+      <div class="nav-tabs">
+        <button id="navGroups" class="nav-tab active">
+          <span>Groups</span>
+          <span id="badgeGroupCount" class="badge badge-count">0</span>
+        </button>
+        <button id="navSnapshots" class="nav-tab">
+          <span>Snapshots</span>
+          <span id="badgeSnapshotCount" class="badge badge-count">0</span>
+        </button>
+      </div>
+      <div class="header-tools">
+        <button id="btnOptions" class="btn-icon" title="Settings & Backup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- GROUPS VIEW -->
+    <section id="viewGroups" class="view-section active">
+      <!-- Action Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-buttons">
+          <button id="btnSaveCurrentWindow" class="btn-primary" title="Save open tabs in this window as a group">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="14" x="3" y="4" rx="2"/><path d="M3 9h18"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/>
+            </svg>
+            Save Window
+          </button>
+          <button id="btnNewEmptyGroup" class="btn-secondary" title="Create a new empty group">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            New Group
+          </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="search" id="groupSearchInput" placeholder="Filter groups, titles, or URLs...">
+        </div>
+      </div>
+
+      <!-- Groups List -->
+      <div id="groupsList" class="groups-scroll-area">
+        <!-- Rendered by sidebar.js -->
+      </div>
+    </section>
+
+    <!-- SNAPSHOTS VIEW -->
+    <section id="viewSnapshots" class="view-section">
+      <div class="snapshots-header-bar">
+        <div class="snapshots-info">
+          <h2 class="subhead">Session Snapshots</h2>
+          <p class="subtext">Auto-snapshots of your open windows and tabs.</p>
+        </div>
+        <div class="snapshots-actions">
+          <button id="btnTakeSnapshot" class="btn-primary btn-sm" title="Take a snapshot now">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/>
+            </svg>
+            Snapshot Now
+          </button>
+          <button id="btnClearSnapshots" class="btn-ghost btn-sm" title="Clear all snapshots">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <div id="snapshotsList" class="snapshots-scroll-area">
+        <!-- Rendered by sidebar.js -->
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toastContainer"></div>
+
+    <!-- Modals -->
+    <!-- Create Group Modal -->
+    <div id="modalNewGroup" class="modal-overlay" style="display:none;">
+      <div class="modal-card">
+        <h3 class="modal-title">Create Tab Group</h3>
+        <div class="modal-body">
+          <label class="form-label" for="inputNewGroupName">Group Name</label>
+          <input type="text" id="inputNewGroupName" placeholder="e.g., Research, Client Work, Shopping">
+          
+          <label class="form-label" style="margin-top:12px;">Tag Color</label>
+          <div id="colorPickerPalette" class="color-palette"></div>
+        </div>
+        <div class="modal-footer">
+          <button id="btnCancelNewGroup" class="btn-secondary">Cancel</button>
+          <button id="btnConfirmNewGroup" class="btn-primary">Create Group</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Merge Modal -->
+    <div id="modalMerge" class="modal-overlay" style="display:none;">
+      <div class="modal-card">
+        <h3 class="modal-title">Merge Tab Groups</h3>
+        <div class="modal-body">
+          <p id="mergeSourceDesc" style="margin-bottom:12px; color:var(--text-muted); font-size:12px;"></p>
+          <label class="form-label" for="selectMergeTarget">Merge into target group:</label>
+          <select id="selectMergeTarget"></select>
+          <label class="checkbox-label" style="margin-top:10px;">
+            <input type="checkbox" id="chkKeepSourceGroup">
+            <span>Keep original source group (copy tabs instead of move)</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button id="btnCancelMerge" class="btn-secondary">Cancel</button>
+          <button id="btnConfirmMerge" class="btn-primary">Merge</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../common/storage.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+</html>

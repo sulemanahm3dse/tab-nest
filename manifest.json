@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "TabNest - Tab Groups & Session Manager",
+  "version": "1.0.0",
+  "description": "Save, organize, search, and restore tab groups and sessions with auto-snapshots, duplicate detection, and JSON backup.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "contextMenus",
+    "sidePanel"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    },
+    "default_title": "TabNest"
+  },
+  "side_panel": {
+    "default_path": "sidebar/sidebar.html"
+  },
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; img-src 'self' http: https: data: blob: chrome:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;"
+  },
+  "commands": {
+    "save-window": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Save current window as a tab group"
+    },
+    "open-side-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Open TabNest side panel"
+    }
+  }
+}

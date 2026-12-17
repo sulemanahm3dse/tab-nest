@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabNest Settings & Backup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../common/common.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="settings-layout">
+    <!-- Sidebar navigation -->
+    <aside class="settings-sidebar">
+      <div class="sidebar-brand">
+        <img src="../icons/icon.svg" alt="TabNest" width="32" height="32" style="border-radius:8px;">
+        <div>
+          <h1 class="brand-title">TabNest</h1>
+          <span class="brand-subtitle">Settings & Backup</span>
+        </div>
+      </div>
+      <nav class="settings-nav">
+        <a href="#general" class="nav-item active">General & Behavior</a>
+        <a href="#snapshots" class="nav-item">Auto-Snapshots</a>
+        <a href="#backup" class="nav-item">Backup & Import / Export</a>
+        <a href="#shortcuts" class="nav-item">Keyboard Shortcuts</a>
+        <a href="#about" class="nav-item">About & Help</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="settings-main">
+      <!-- Section: General -->
+      <section id="general" class="settings-section">
+        <h2 class="section-title">General & Behavior</h2>
+        <p class="section-desc">Configure how TabNest interacts with your browser windows and tabs.</p>
+
+        <div class="setting-card">
+          <div class="setting-row">
+            <div>
+              <label class="setting-label" for="selectRestoreMode">Default Restore Behavior</label>
+              <p class="setting-hint">Choose how groups and sessions open when you click Restore.</p>
+            </div>
+            <select id="selectRestoreMode" class="setting-input-select">
+              <option value="new-window">Open in New Window (Recommended)</option>
+              <option value="current-window">Add to Current Window</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <label class="setting-label" for="chkCloseTabsAfterSave">Close Tabs After Saving</label>
+              <p class="setting-hint">Automatically close saved tabs from the current window to free up system memory.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chkCloseTabsAfterSave">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <label class="setting-label" for="selectTheme">Appearance Theme</label>
+              <p class="setting-hint">Choose your interface color scheme.</p>
+            </div>
+            <select id="selectTheme" class="setting-input-select">
+              <option value="dark">Dark (OLED Deep Black - Default)</option>
+              <option value="system">Follow Firefox / System</option>
+              <option value="light">Light</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Snapshots -->
+      <section id="snapshots" class="settings-section">
+        <h2 class="section-title">Auto-Snapshots</h2>
+        <p class="section-desc">Automatic background snapshots safeguard your work against browser crashes or accidental closes.</p>
+
+        <div class="setting-card">
+          <div class="setting-row">
+            <div>
+              <label class="setting-label" for="chkAutoSnapshot">Enable Periodic Auto-Snapshots</label>
+              <p class="setting-hint">Take background snapshots of all open windows and tabs automatically.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chkAutoSnapshot">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row" id="rowSnapshotInterval">
+            <div>
+              <label class="setting-label" for="selectSnapshotInterval">Snapshot Interval</label>
+              <p class="setting-hint">How often TabNest should snapshot your open sessions.</p>
+            </div>
+            <select id="selectSnapshotInterval" class="setting-input-select">
+              <option value="15">Every 15 minutes</option>
+              <option value="30">Every 30 minutes (Default)</option>
+              <option value="60">Every 1 hour</option>
+              <option value="120">Every 2 hours</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <label class="setting-label" for="selectMaxSnapshots">Maximum Snapshots to Keep</label>
+              <p class="setting-hint">Older auto-snapshots will automatically roll off when this limit is reached.</p>
+            </div>
+            <select id="selectMaxSnapshots" class="setting-input-select">
+              <option value="5">5 snapshots</option>
+              <option value="10">10 snapshots</option>
+              <option value="15">15 snapshots (Default)</option>
+              <option value="30">30 snapshots</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Backup & Import/Export -->
+      <section id="backup" class="settings-section">
+        <h2 class="section-title">Backup & Portability</h2>
+        <p class="section-desc">Your tabs stay securely on this device in <code>chrome.storage.local</code>. Use JSON export/import to backup or move data between devices.</p>
+
+        <div class="setting-card">
+          <div class="backup-grid">
+            <div class="backup-box">
+              <h3 class="box-title">Export Backup (JSON)</h3>
+              <p class="box-desc">Download a complete snapshot of all tab groups, auto-snapshots, and settings as a JSON file.</p>
+              <button id="btnExportJson" class="btn-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Export JSON Backup
+              </button>
+            </div>
+
+            <div class="backup-box">
+              <h3 class="box-title">Import Backup</h3>
+              <p class="box-desc">Restore or merge groups from a previous TabNest JSON backup file.</p>
+              <div class="import-controls">
+                <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+                <select id="importMode" class="setting-input-select" style="margin-bottom:8px;">
+                  <option value="merge">Merge with existing groups</option>
+                  <option value="replace">Replace all existing data</option>
+                </select>
+                <button id="btnTriggerImport" class="btn-secondary">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  Select File & Import
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-card danger-zone">
+          <h3 class="danger-title">Danger Zone</h3>
+          <p class="setting-hint">Irreversibly delete all tab groups and snapshots saved on this computer.</p>
+          <button id="btnResetAll" class="btn-danger-outline">
+            Clear All TabNest Data
+          </button>
+        </div>
+      </section>
+
+      <!-- Section: Shortcuts -->
+      <section id="shortcuts" class="settings-section">
+        <h2 class="section-title">Keyboard Shortcuts</h2>
+        <p class="section-desc">Quickly control your tabs without opening menus.</p>
+
+        <div class="setting-card">
+          <table class="shortcuts-table">
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Default Shortcut</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Save Window</td>
+                <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td>
+                <td>Instantly captures the active browser window as a new saved group.</td>
+              </tr>
+              <tr>
+                <td>Toggle Sidebar</td>
+                <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></td>
+                <td>Toggles the TabNest side workspace panel in Firefox.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="setting-hint" style="margin-top:12px;">
+            To customize shortcuts, navigate to Firefox's <code>about:addons</code>, click the gear icon (⚙) at the top right, and choose <strong>"Manage Extension Shortcuts"</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: About -->
+      <section id="about" class="settings-section">
+        <h2 class="section-title">About TabNest</h2>
+        <div class="setting-card">
+          <div class="about-info">
+            <p><strong>Version:</strong> 1.0.0 (Manifest V3)</p>
+            <p><strong>Privacy:</strong> 100% local. TabNest runs completely in your chrome. No data, URLs, or browsing history is ever sent to external servers.</p>
+            <p><strong>Firefox Containers:</strong> Fully compatible with Firefox Multi-Account Containers.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <script src="../common/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
