@@ -1,6 +1,6 @@
-# TabNest - Tab Groups & Session Manager for Firefox
+# TabNest - Tab Groups & Session Manager for Chrome
 
-**TabNest** is a privacy-first, lightweight tab group and workspace manager built specifically for Mozilla Firefox (Manifest V3). It lets you save, organize, search, and restore tab groups and browser sessions with full support for Firefox Multi-Account Containers, periodic auto-snapshots, and 1-click JSON backup/restore.
+**TabNest** is a privacy-first, lightweight tab group and workspace manager built for Google Chrome (Manifest V3). It lets you save, organize, search, and restore tab groups and browser sessions with periodic auto-snapshots, duplicate detection, and 1-click JSON backup/restore.
 
 ---
 
@@ -11,10 +11,6 @@
   - Create custom groups and drag tabs between them.
   - Open individual tabs or restore entire groups in a new window, the current window, or replace open tabs.
   - Option to automatically close open tabs after saving to free up memory.
-- **Firefox Multi-Account Containers**:
-  - Automatically captures each tab's container (Personal, Work, Banking, Shopping, etc.).
-  - Displays container badge indicators with matching container colors.
-  - Preserves container identities upon restore so tabs reopen inside the exact right container.
 - **Group Management & Deduplication**:
   - Color tag picker (10 preset themes).
   - Double-click or menu to rename groups inline.
@@ -27,11 +23,11 @@
   - Inspect, restore, or convert any snapshot into a saved tab group.
 - **Dual UI Interfaces**:
   - **Toolbar Popup**: Quick-save active window, view recent groups, search, and launch workspaces.
-  - **Persistent Sidebar**: Full-featured workspace panel that docks beside your web pages.
+  - **Persistent Side Panel**: Full-featured workspace panel that docks beside your web pages.
   - **Settings & Options Page**: Manage restore modes, snapshot intervals, and backups.
-  - **Dark / Light Mode**: Automatically matches Firefox and system settings.
+  - **Dark / Light Mode**: Automatically matches Chrome and system settings.
 - **100% Local & Private**:
-  - All data is stored in `browser.storage.local`.
+  - All data is stored in `chrome.storage.local`.
   - Zero external tracking, zero cloud dependencies.
   - Full JSON Export and Import for offline backup and migration.
 
@@ -41,12 +37,11 @@
 
 ```
 tab-mangement/
-├── manifest.json              # Firefox Manifest V3 configuration
+├── manifest.json              # Chrome Manifest V3 configuration
 ├── background/
 │   └── background.js          # Background alarms, context menus, and shortcuts
 ├── common/
 │   ├── common.css             # Shared design system, theme tokens, buttons & badges
-│   ├── containers.js          # Firefox Multi-Account Containers helper
 │   └── storage.js             # Data persistence, group CRUD, snapshots, export/import
 ├── popup/
 │   ├── popup.html             # Compact toolbar popup
@@ -67,16 +62,15 @@ tab-mangement/
 
 ---
 
-## 🚀 Loading in Firefox (Quick Start)
+## 🚀 Loading in Chrome (Quick Start)
 
 ### Method 1: Load Unpacked Source (Recommended for Development)
 
-1. Open Firefox and type `about:debugging#/runtime/this-firefox` in the address bar.
-2. Click the **"Load Temporary Add-on..."** button.
-3. In the file picker, navigate to this project folder:
-   `/run/media/sulemanahmed/Workspace/project-workspace/tab-mangement`
-4. Select `manifest.json`.
-5. TabNest is now active! You will see the TabNest icon in your Firefox toolbar and sidebar.
+1. Open Chrome and navigate to `chrome://extensions`.
+2. Enable **Developer mode** using the toggle in the top-right corner.
+3. Click **Load unpacked**.
+4. Select this project folder (`tab-mangement`).
+5. TabNest is now active! You will see the TabNest icon in your Chrome toolbar and side panel.
 
 ### Method 2: Load Packaged Zip File
 
@@ -91,7 +85,7 @@ You can also directly select `tabnest-extension.zip` in the **"Load Temporary Ad
 | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> | Save Window | Instantly snapshots the active window as a new tab group |
 | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> | Toggle Sidebar | Toggles the TabNest side panel workspace |
 
-> **Customizing Shortcuts**: To change any shortcut, open `about:addons` in Firefox, click the gear icon (⚙) at the top right, and choose **"Manage Extension Shortcuts"**.
+> **Customizing Shortcuts**: To change any shortcut, open `chrome://extensions/shortcuts` in Chrome.
 
 ---
 
@@ -116,4 +110,4 @@ To submit the extension to Mozilla Add-ons (AMO) for public or self-distribution
 - `storage`: Persist groups and snapshots locally via `browser.storage.local`.
 - `alarms`: Periodically trigger rolling auto-snapshots without keeping memory active.
 - `contextMenus`: Provide "Save Tab" and "Save Window" shortcuts in right-click menus.
-- `contextualIdentities` & `cookies`: Read and restore Firefox Multi-Account Container identities.
+- `sidePanel`: Open and manage the TabNest side panel.
